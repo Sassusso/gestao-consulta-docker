@@ -1,0 +1,19 @@
+﻿# Arquivos de ambiente com segredos (NUNCA versionar!)
+.env
+.env.dev
+.env.prod
+.env.local
+# Cópias dos projetos
+api-gestaoconsulta/
+frotend-gestaoconsulta/
+backend/
+frontend/
+# Dependências
+node_modules/
+dist/
+build/
+.vite/
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+api-gestaoconsulta/.env

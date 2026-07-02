@@ -1,0 +1,40 @@
+
+services:
+  backend:
+    build:
+      context: ./api-gestaoconsulta
+      dockerfile: Dockerfile.dev
+    container_name: backend-dev
+    ports:
+      - "7070:3000"
+    volumes:
+      - ./api-gestaoconsulta:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_PASS=${EMAIL_PASS}
+      - FRONTEND_URL=http://localhost:7071
+    env_file:
+      - .env
+
+  frontend:
+    build:
+      context: ./frotend-gestaoconsulta
+      dockerfile: Dockerfile.dev
+    container_name: frontend-dev
+    ports:
+      - "7071:5173"
+    volumes:
+      - ./frotend-gestaoconsulta:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:7070
+    env_file:
+      - .env
